@@ -1,0 +1,13 @@
+name = "startsmart"
+main = "src/worker.js"
+compatibility_date = "2026-12-08"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "startsmart-db"
+database_id = "9295b241-c2e9-43cb-9f3f-73179767afdb"
