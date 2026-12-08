@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f7fb"><title>StartSmart — Make progress before the deadline</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <div class="app-shell">
@@ -48,5 +48,5 @@
 </div>
 <dialog id="assignmentDialog"><form method="dialog" id="assignmentForm" class="dialog-form"><div class="dialog-head"><div><div class="eyebrow">PLAN AHEAD</div><h2 id="dialogTitle">Add assignment</h2></div><button class="icon-btn" value="cancel" aria-label="Close">×</button></div><label class="field-label">Assignment name</label><input class="field" id="assignmentTitle" required maxlength="120" placeholder="e.g. Marketing case study"><label class="field-label">Course</label><input class="field" id="assignmentCourse" maxlength="80" placeholder="e.g. BMIS 235"><div class="two-fields"><div><label class="field-label">Due date</label><input class="field" id="assignmentDue" type="date" required></div><div><label class="field-label">Estimated hours</label><input class="field" id="assignmentHours" type="number" min="0.5" max="200" step="0.5" value="2"></div></div><label class="field-label">First step (optional)</label><input class="field" id="assignmentFirstStep" maxlength="160" placeholder="e.g. Read the instructions and rubric"><div class="dialog-actions"><button class="secondary-btn" value="cancel">Cancel</button><button class="primary-btn" id="saveAssignment" value="default">Save assignment</button></div></form></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="/app.js"></script>
+<script src="./app.js"></script>
 </body></html>
