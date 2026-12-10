@@ -96,3 +96,53 @@ footer { color: #98a3b5; }
   font-size: 11px;
   line-height: 1.4;
 }
+
+/* Dark mode theme */
+:root[data-theme="dark"]{
+ color-scheme:dark;--ink:#e7ecf6;--muted:#9aa8bd;--line:#303c50;--paper:#111827;--white:#1b2638;
+ --blue:#7c9aff;--blue-dark:#9bb0ff;--green:#55c69a;--shadow:0 12px 36px rgba(0,0,0,.22)
+}
+:root[data-theme="dark"] body{background:var(--paper);color:var(--ink)}
+:root[data-theme="dark"] .sidebar,:root[data-theme="dark"] .topbar,:root[data-theme="dark"] .panel,:root[data-theme="dark"] .stat-card,:root[data-theme="dark"] dialog{background:#1b2638;color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .brand,:root[data-theme="dark"] .assignment-main strong,:root[data-theme="dark"] .assignment-card h3,:root[data-theme="dark"] .panel h2,:root[data-theme="dark"] .stat-card>strong,:root[data-theme="dark"] .timer-display{color:var(--ink)}
+:root[data-theme="dark"] .nav-item{color:#aab6ca}
+:root[data-theme="dark"] .nav-item.active,:root[data-theme="dark"] .nav-item:hover,:root[data-theme="dark"] .timer-mode button.active{background:#293858;color:#b8c8ff}
+:root[data-theme="dark"] .field,:root[data-theme="dark"] input.field,:root[data-theme="dark"] select.field,:root[data-theme="dark"] .note-input{background:#121c2b;color:var(--ink);border-color:#3b4960}
+:root[data-theme="dark"] .secondary-btn,:root[data-theme="dark"] .mini-btn,:root[data-theme="dark"] .filter,:root[data-theme="dark"] .date-block,:root[data-theme="dark"] .soft-note,:root[data-theme="dark"] .insight,:root[data-theme="dark"] .focus-suggestion{background:#25334a;color:#d3ddef;border-color:#35445c}
+:root[data-theme="dark"] .assignment-row:hover,:root[data-theme="dark"] .assignment-card:hover{background:#202e43}
+:root[data-theme="dark"] .assignment-row,:root[data-theme="dark"] .schedule-date,:root[data-theme="dark"] .session-totals,:root[data-theme="dark"] .check-row{border-color:#303c50}
+:root[data-theme="dark"] .chip{background:#293958;color:#c3d0f1}
+:root[data-theme="dark"] .toast{background:#e7ecf6;color:#18253d}
+:root[data-theme="dark"] dialog::backdrop{background:rgba(2,8,20,.76)}
+.theme-toggle{font-size:17px;line-height:1}
+.assignment-content{min-width:0;flex:1}
+.note-details{margin-top:10px}
+.note-details summary{cursor:pointer;color:var(--blue);font-size:11px;font-weight:700;padding:5px 0}
+.note-input{display:block;width:100%;min-height:76px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;color:var(--ink);font:12px/1.5 "DM Sans",sans-serif;margin:7px 0}
+.note-save{margin:0 0 5px}
+.task-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:7px 0}
+.task-line>label{display:flex;align-items:center;gap:7px;font-size:11px}
+.task-line .note-details{flex-basis:100%;margin-left:22px}
+.assignment-note{border-top:1px solid var(--line);margin-top:12px;padding-top:5px}
+@media(max-width:680px){
+ .app-shell{display:block;padding-bottom:76px}
+ .sidebar{position:fixed;z-index:30;left:0;right:0;bottom:0;top:auto;width:100%;height:68px;padding:5px 7px calc(5px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);display:flex;flex-direction:row;align-items:center;justify-content:center;box-shadow:0 -5px 22px rgba(20,35,60,.08)}
+ .sidebar .brand,.sidebar .side-label,.sidebar .sidebar-bottom{display:none}
+ .sidebar .nav{display:contents}
+ .sidebar .nav-item{display:flex;flex:1;min-width:0;min-height:52px;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:5px 1px;border-radius:8px;font-size:9px;white-space:nowrap}
+ .sidebar .nav-item span{font-size:17px;line-height:1.1}
+ .sidebar .nav-item b{display:none}
+ .main{width:100%;margin:0}
+ .topbar{padding:0 14px}
+ .page{padding:25px 14px}
+ .assignment-card{display:flex;flex-direction:column;gap:12px}
+ .assignment-card-left{width:100%;min-width:0}
+ .card-actions{width:100%;display:flex;flex-direction:row;justify-content:flex-end;flex-wrap:wrap}
+ .card-actions .mini-btn{min-height:36px;padding:8px 11px}
+ .two-fields{grid-template-columns:1fr}
+ dialog{max-height:calc(100dvh - 24px);overflow:auto}
+ .dialog-form{padding:20px}
+ .note-input{font-size:16px;min-height:88px}
+ .toast{left:14px;right:14px;bottom:82px;text-align:center}
+ .theme-toggle{display:grid;place-items:center}
+}
