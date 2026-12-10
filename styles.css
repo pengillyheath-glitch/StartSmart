@@ -87,3 +87,12 @@ footer { color: #98a3b5; }
   .assignment-card { gap: 9px; }
   .dialog-form { padding: 21px; }
 }
+
+.character-count {
+  margin-top: -9px;
+  margin-bottom: 14px;
+  text-align: right;
+  color: #8995a8;
+  font-size: 11px;
+  line-height: 1.4;
+}
