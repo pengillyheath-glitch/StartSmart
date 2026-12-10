@@ -1,4 +1,4 @@
-const API = "";
+const API = "https://startsmart.pengillyheath.workers.dev";
 const state = { assignments: [], sessions: [], settings: {}, view: "dashboard", filter: "all", editing: null, timer: {seconds:1500, total:1500, running:false, interval:null} };
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -7,7 +7,7 @@ const todayISO = () => { const d=new Date(); return d.getFullYear()+"-"+String(d
 const fmt = d => dateOnly(d).toLocaleDateString(undefined,{month:"short",day:"numeric"});
 const daysUntil = d => Math.ceil((dateOnly(d)-dateOnly(todayISO()))/86400000);
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
-async function api(path, options={}){const r=await fetch("/api"+path,{headers:{"Content-Type":"application/json"},...options});if(!r.ok){let e={};try{e=await r.json()}catch{}throw new Error(e.error||"Request failed ("+r.status+")")}return r.status===204?null:r.json()}
+async function api(path, options={}){const r=await fetch(API+"/api"+path,{headers:{"Content-Type":"application/json"},...options});if(!r.ok){let e={};try{e=await r.json()}catch{}throw new Error(e.error||"Request failed ("+r.status+")")}return r.status===204?null:r.json()}
 async function load(){try{const d=await api("/bootstrap");state.assignments=d.assignments||[];state.sessions=d.sessions||[];state.settings=d.settings||{};}catch(e){toast("Could not load workspace: "+e.message)}render()}
 function nav(view){state.view=view;document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$("#"+view+"View").classList.remove("hidden");document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("#crumb").textContent=view==="dashboard"?"Overview":view[0].toUpperCase()+view.slice(1);render()}
 function updateFirstStepCount(){const field=$("#assignmentFirstStep");const count=$("#firstStepCount");if(field&&count)count.textContent=field.value.length+" / 160 characters"}
