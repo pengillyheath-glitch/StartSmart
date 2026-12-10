@@ -146,3 +146,38 @@ footer { color: #98a3b5; }
  .toast{left:14px;right:14px;bottom:82px;text-align:center}
  .theme-toggle{display:grid;place-items:center}
 }
+
+/* Mobile assignment dialog: keep the save controls reachable above the keyboard. */
+@media(max-width:680px){
+ dialog#assignmentDialog{
+  width:calc(100% - 20px);
+  max-width:500px;
+  max-height:90dvh;
+  margin:auto;
+  overflow:hidden;
+ }
+ #assignmentDialog .dialog-form{
+  max-height:90dvh;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+ }
+ #assignmentDialog .dialog-actions{
+  position:sticky;
+  bottom:-18px;
+  z-index:3;
+  margin:16px -18px -18px;
+  padding:12px 18px calc(12px + env(safe-area-inset-bottom));
+  background:#fff;
+  border-top:1px solid #e8ecf4;
+ }
+ #assignmentDialog .dialog-actions button{min-height:44px}
+ :root[data-theme="dark"] #assignmentDialog .dialog-actions{
+  background:#1b2638;
+  border-color:#303c50;
+ }
+}
+/* The workspace identity is informational, not a pretend profile menu. */
+.sidebar-bottom{cursor:default}
+.sidebar-bottom .dots{display:none}
+@media(max-width:680px){.sidebar-bottom{display:none}}
