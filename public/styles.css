@@ -181,3 +181,6 @@ footer { color: #98a3b5; }
 .sidebar-bottom{cursor:default}
 .sidebar-bottom .dots{display:none}
 @media(max-width:680px){.sidebar-bottom{display:none}}
+
+.note-count{margin:-2px 0 8px;text-align:right;color:var(--muted);font-size:10px;line-height:1.4;font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .note-count{color:#aab6ca}
