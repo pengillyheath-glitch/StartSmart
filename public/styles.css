@@ -207,3 +207,25 @@ footer { color: #98a3b5; }
 .schedule-date .assignment-main{flex:1;min-width:0}
 .calendar-item-btn{white-space:nowrap;min-height:34px}
 @media(max-width:680px){.welcome-row [data-export-calendar]{width:100%}.schedule-date{flex-wrap:wrap}.schedule-date .assignment-main{min-width:calc(100% - 65px)}.calendar-item-btn{margin-left:63px}}
+
+/* Multi-assignment calendar export */
+.calendar-dialog{padding:25px}
+.calendar-dialog>p{line-height:1.6;margin:0 0 16px}
+.calendar-selection-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+.calendar-selection-tools .muted{margin-left:auto}
+.calendar-selection-list{max-height:min(48vh,390px);overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 12px}
+.calendar-choice{display:flex;align-items:center;gap:11px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.calendar-choice:last-child{border-bottom:0}
+.calendar-choice input{width:17px;height:17px;flex:0 0 auto;accent-color:var(--blue)}
+.calendar-choice-main{display:flex;flex-direction:column;gap:4px;min-width:0}
+.calendar-choice-main strong{font-size:12px;color:var(--ink);overflow-wrap:anywhere}
+.calendar-choice-main small{font-size:10px;color:var(--muted)}
+.calendar-dialog .dialog-actions{margin-top:16px}
+:root[data-theme="dark"] .calendar-selection-list{border-color:var(--line)}
+@media(max-width:680px){
+ #calendarExportDialog{width:calc(100% - 20px);max-width:500px;max-height:90dvh;margin:auto;overflow:hidden}
+ #calendarExportDialog .calendar-dialog{max-height:90dvh;display:flex;flex-direction:column;padding:18px}
+ #calendarExportDialog .calendar-selection-list{max-height:42dvh;min-height:100px}
+ #calendarExportDialog .dialog-actions{position:sticky;bottom:-18px;margin:12px -18px -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e8ecf4}
+ :root[data-theme="dark"] #calendarExportDialog .dialog-actions{background:#1b2638;border-color:#303c50}
+}
