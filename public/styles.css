@@ -201,23 +201,9 @@ footer { color: #98a3b5; }
 :root[data-theme="dark"] .assignment-subnav{border-color:var(--line)}
 @media(max-width:680px){.assignment-subnav{gap:2px}.subnav-tab{flex:1;padding:10px 6px;font-size:10px}.custom-timer{max-width:100%}.custom-timer-controls .field{max-width:none;flex:1}}
 
-/* Dashboard deadline reminders */
-.reminder-panel{margin-bottom:18px}
-.reminder-list{display:grid;gap:0}
-.reminder-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 2px;border-top:1px solid var(--line)}
-.reminder-item:first-child{border-top:0}
-.reminder-item-main{min-width:0;flex:1}
-.reminder-item-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.reminder-item-top strong{font-size:12px}
-.reminder-item-main p{font-size:10px;color:var(--muted);margin:4px 0}
-.reminder-item-main>small{display:block;color:var(--muted);font-size:10px;line-height:1.5}
-.reminder-item-main .reminder-first-step{margin-top:3px;color:var(--ink)}
-.reminder-tag{display:inline-flex;align-items:center;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:700;background:#edf1ff;color:#4f6bd1}
-.reminder-tag.today,.reminder-tag.overdue{background:#fff0e9;color:#bd6848}
-.reminder-tag.soon{background:#fff5e7;color:#b17a2b}
-.reminder-tag.later{background:#eaf7f1;color:#32836b}
-:root[data-theme="dark"] .reminder-tag{background:#293958;color:#c3d0f1}
-:root[data-theme="dark"] .reminder-tag.today,:root[data-theme="dark"] .reminder-tag.overdue{background:#49342f;color:#f0b49b}
-:root[data-theme="dark"] .reminder-tag.soon{background:#493d2c;color:#f0cb88}
-:root[data-theme="dark"] .reminder-tag.later{background:#254238;color:#9bd8bd}
-@media(max-width:680px){.reminder-item{align-items:flex-start}.reminder-item .mini-btn{min-width:52px;min-height:36px}}
+/* Calendar export controls */
+.calendar-help{margin:-12px 0 16px}
+.schedule-date{gap:12px}
+.schedule-date .assignment-main{flex:1;min-width:0}
+.calendar-item-btn{white-space:nowrap;min-height:34px}
+@media(max-width:680px){.welcome-row [data-export-calendar]{width:100%}.schedule-date{flex-wrap:wrap}.schedule-date .assignment-main{min-width:calc(100% - 65px)}.calendar-item-btn{margin-left:63px}}
