@@ -232,3 +232,11 @@ footer { color: #98a3b5; }
 .schedule-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .notification-help{margin-top:-8px;margin-bottom:16px;line-height:1.5}
 @media(max-width:680px){.schedule-actions{width:100%;justify-content:flex-start}.schedule-actions button{min-height:40px}}
+
+.step-entry{margin:12px 0 14px;padding:13px;background:var(--white);border:1px solid var(--line);border-radius:10px}
+.step-entry .field-label{display:block;margin-bottom:7px}
+.step-entry-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.step-entry-controls .field{flex:1 1 220px;min-width:0;min-height:40px}
+.step-entry-controls button{min-height:38px}
+:root[data-theme="dark"] .step-entry{background:#202d42}
+@media(max-width:680px){.step-entry-controls{display:grid;grid-template-columns:1fr 1fr}.step-entry-controls .field{grid-column:1/-1}.step-entry-controls button{min-height:42px}}
