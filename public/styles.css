@@ -229,3 +229,6 @@ footer { color: #98a3b5; }
  #calendarExportDialog .dialog-actions{position:sticky;bottom:-18px;margin:12px -18px -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e8ecf4}
  :root[data-theme="dark"] #calendarExportDialog .dialog-actions{background:#1b2638;border-color:#303c50}
 }
+.schedule-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.notification-help{margin-top:-8px;margin-bottom:16px;line-height:1.5}
+@media(max-width:680px){.schedule-actions{width:100%;justify-content:flex-start}.schedule-actions button{min-height:40px}}
