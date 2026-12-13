@@ -252,3 +252,17 @@ footer { color: #98a3b5; }
 :root[data-theme="dark"] .problem-statement-grid p{background:#25334a;color:#c0cbe0}
 :root[data-theme="dark"] .problem-statement-grid strong{color:#a9bcff}
 @media(max-width:680px){.problem-statement{padding:17px;margin-bottom:23px}.problem-statement-grid{grid-template-columns:1fr;gap:8px}.problem-statement-grid p{padding:10px 12px}}
+
+
+/* Homepage project results / Did It Work section */
+.did-it-work{margin:30px 0 10px;padding:23px;background:linear-gradient(135deg,#fff,#f7f9ff);border:1px solid #e5eaf5;border-radius:13px;box-shadow:var(--shadow)}
+.did-it-work>h2{font:700 19px Manrope,sans-serif;letter-spacing:-.4px;margin:0 0 17px;color:var(--ink)}
+.did-it-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.did-it-work-grid article{padding:15px;background:rgba(239,243,255,.72);border-radius:9px}
+.did-it-work-grid h3{font:700 12px Manrope,sans-serif;color:#3f5fbf;margin:0 0 7px}
+.did-it-work-grid p{font-size:11px;line-height:1.7;color:#64718a;margin:0}
+:root[data-theme="dark"] .did-it-work{background:#1b2638;border-color:var(--line)}
+:root[data-theme="dark"] .did-it-work-grid article{background:#25334a}
+:root[data-theme="dark"] .did-it-work-grid h3{color:#a9bcff}
+:root[data-theme="dark"] .did-it-work-grid p{color:#c0cbe0}
+@media(max-width:680px){.did-it-work{padding:17px;margin-top:24px}.did-it-work-grid{grid-template-columns:1fr;gap:9px}.did-it-work-grid article{padding:12px}}
