@@ -240,3 +240,15 @@ footer { color: #98a3b5; }
 .step-entry-controls button{min-height:38px}
 :root[data-theme="dark"] .step-entry{background:#202d42}
 @media(max-width:680px){.step-entry-controls{display:grid;grid-template-columns:1fr 1fr}.step-entry-controls .field{grid-column:1/-1}.step-entry-controls button{min-height:42px}}
+
+
+/* Home page problem statement */
+.problem-statement{margin:0 0 28px;padding:21px 23px;background:linear-gradient(135deg,#fff,#f7f9ff);border:1px solid #e5eaf5;border-radius:13px;box-shadow:var(--shadow)}
+.problem-statement h2{font:700 17px Manrope,sans-serif;letter-spacing:-.35px;margin:0 0 14px;color:var(--ink)}
+.problem-statement-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.problem-statement-grid p{margin:0;padding:12px 13px;background:rgba(239,243,255,.72);border-radius:9px;color:#64718a;font-size:11px;line-height:1.65}
+.problem-statement-grid strong{display:block;margin-bottom:4px;color:#3f5fbf;font-size:11px}
+:root[data-theme="dark"] .problem-statement{background:#1b2638;border-color:var(--line)}
+:root[data-theme="dark"] .problem-statement-grid p{background:#25334a;color:#c0cbe0}
+:root[data-theme="dark"] .problem-statement-grid strong{color:#a9bcff}
+@media(max-width:680px){.problem-statement{padding:17px;margin-bottom:23px}.problem-statement-grid{grid-template-columns:1fr;gap:8px}.problem-statement-grid p{padding:10px 12px}}
