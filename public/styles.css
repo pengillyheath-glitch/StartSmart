@@ -278,3 +278,14 @@ footer { color: #98a3b5; }
 @media(max-width:680px){
  .did-it-work{width:calc(100% - 28px)}
 }
+
+
+/* Keep Did It Work aligned to the full Overview content column. */
+.did-it-work{
+ width:auto;
+ max-width:none;
+ margin:30px 0 10px;
+}
+@media(max-width:680px){
+ .did-it-work{width:auto;margin-top:24px}
+}
