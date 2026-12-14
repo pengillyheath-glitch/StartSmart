@@ -289,3 +289,13 @@ footer { color: #98a3b5; }
 @media(max-width:680px){
  .did-it-work{width:auto;margin-top:24px}
 }
+
+
+/* Custom timer is a selectable timer mode alongside the presets. */
+.timer-mode{flex-wrap:wrap}
+.timer-mode button{white-space:nowrap}
+.custom-timer{max-width:310px;margin:18px auto 0;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:#f8f9ff;text-align:left}
+.custom-timer .field-label{margin-top:0}
+.timer-sound-setting{display:flex;justify-content:center;margin-top:14px}
+:root[data-theme="dark"] .custom-timer{background:#202d42;border-color:var(--line)}
+@media(max-width:680px){.custom-timer{max-width:100%}}
