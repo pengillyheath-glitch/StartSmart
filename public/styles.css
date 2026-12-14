@@ -300,8 +300,3 @@ footer { color: #98a3b5; }
 :root[data-theme="dark"] .custom-timer{background:#202d42;border-color:var(--line)}
 @media(max-width:680px){.custom-timer{max-width:100%}}
 
-
-/* Persistent link to the short HTML project presentation. */
-.presentation-link{color:#5270d1;text-decoration:none;font-weight:700;white-space:nowrap}
-.presentation-link:hover{text-decoration:underline;color:#3156cc}
-:root[data-theme="dark"] .presentation-link{color:#a9bcff}
