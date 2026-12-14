@@ -43,7 +43,7 @@ function openCalendarExport(){const list=$("#calendarSelectionList");const assig
 function updateCalendarSelectionCount(){const count=document.querySelectorAll("#calendarSelectionList [data-calendar-select]:checked").length;$("#calendarSelectedCount").textContent=count+" selected";const button=$("[data-export-selected]");if(button)button.disabled=count===0}
 function exportSelectedCalendar(){const ids=[...document.querySelectorAll("#calendarSelectionList [data-calendar-select]:checked")].map(x=>x.value);const selected=state.assignments.filter(a=>ids.includes(String(a.id)));if(!selected.length){toast("Select at least one assignment.");return}downloadCalendar(selected);$("#calendarExportDialog").close()}
 function exportOneCalendar(id){const a=state.assignments.find(x=>String(x.id)===String(id));if(a)downloadCalendar([a])}
-document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-close-dialog")){$("#assignmentDialog").close();return;}if(b.hasAttribute("data-save-note")){saveNote(b);return;}if(b.hasAttribute("data-export-calendar")){openCalendarExport();return;}if(b.id==="enableNotifications"){toggleBrowserReminders();return;}if(b.hasAttribute("data-close-calendar")){$("#calendarExportDialog").close();return;}if(b.hasAttribute("data-calendar-select-all")){document.querySelectorAll("#calendarSelectionList [data-calendar-select]").forEach(x=>x.checked=true);updateCalendarSelectionCount();return;}if(b.hasAttribute("data-calendar-clear")){document.querySelectorAll("#calendarSelectionList [data-calendar-select]").forEach(x=>x.checked=false);updateCalendarSelectionCount();return;}if(b.hasAttribute("data-export-selected")){exportSelectedCalendar();return;}if(b.dataset.calendarId){exportOneCalendar(b.dataset.calendarId);return;}if(b.dataset.view)nav(b.dataset.view);if(b.dataset.goto)nav(b.dataset.goto);if(b.id==="addAssignment"||b.id==="addAssignment2"||b.id==="quickAdd")openDialog();if(b.dataset.assignmentPage){state.assignmentPage=b.dataset.assignmentPage;render()}if(b.dataset.filter){state.filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()}if(b.dataset.edit){openDialog(state.assignments.find(a=>String(a.id)===b.dataset.edit))}if(b.dataset.breakdown){breakdown(b.dataset.breakdown);return;}if(b.dataset.cancelStep){const form=document.querySelector('[data-step-form="'+b.dataset.cancelStep+'"]');if(form){form.reset();form.classList.add("hidden")}return;}if(b.dataset.delete&&confirm("Delete this assignment and its tasks?")){try{await api("/assignments/"+b.dataset.delete,{method:"DELETE"});await load();toast("Assignment deleted.")}catch(e){toast(e.message)}}if(b.hasAttribute("data-custom-mode")){stopTimer();document.querySelectorAll(".timer-mode button").forEach(x=>x.classList.toggle("active",x===b));$("#customTimerPanel").classList.remove("hidden");$("#customMinutes").focus();$("#timerMessage").textContent="Choose a custom session length."}if(b.hasAttribute("data-set-custom")){const minutes=Math.floor(Number($("#customMinutes").value));if(!Number.isFinite(minutes)||minutes<1||minutes>240){toast("Choose a timer between 1 and 240 minutes.");return}stopTimer();state.timer.total=minutes*60;state.timer.seconds=state.timer.total;document.querySelectorAll(".timer-mode button").forEach(x=>x.classList.toggle("active",x.hasAttribute("data-custom-mode")));$("#customTimerPanel").classList.remove("hidden");updateTimer();$("#timerMessage").textContent="Custom timer set for "+minutes+" minutes."}if(b.dataset.minutes){stopTimer();state.timer.total=Number(b.dataset.minutes)*60;state.timer.seconds=state.timer.total;document.querySelectorAll(".timer-mode button").forEach(x=>x.classList.toggle("active",x===b));$("#customTimerPanel").classList.add("hidden");updateTimer()}});
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-close-dialog")){$("#assignmentDialog").close();return;}if(b.hasAttribute("data-save-note")){saveNote(b);return;}if(b.hasAttribute("data-export-calendar")){openCalendarExport();return;}if(b.id==="enableNotifications"){toggleBrowserReminders();return;}if(b.hasAttribute("data-close-calendar")){$("#calendarExportDialog").close();return;}if(b.hasAttribute("data-calendar-select-all")){document.querySelectorAll("#calendarSelectionList [data-calendar-select]").forEach(x=>x.checked=true);updateCalendarSelectionCount();return;}if(b.hasAttribute("data-calendar-clear")){document.querySelectorAll("#calendarSelectionList [data-calendar-select]").forEach(x=>x.checked=false);updateCalendarSelectionCount();return;}if(b.hasAttribute("data-export-selected")){exportSelectedCalendar();return;}if(b.dataset.calendarId){exportOneCalendar(b.dataset.calendarId);return;}if(b.dataset.view)nav(b.dataset.view);if(b.dataset.goto)nav(b.dataset.goto);if(b.id==="addAssignment"||b.id==="addAssignment2"||b.id==="quickAdd")openDialog();if(b.dataset.assignmentPage){state.assignmentPage=b.dataset.assignmentPage;render()}if(b.dataset.filter){state.filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()}if(b.dataset.edit){openDialog(state.assignments.find(a=>String(a.id)===b.dataset.edit))}if(b.dataset.breakdown){breakdown(b.dataset.breakdown);return;}if(b.dataset.cancelStep){const form=document.querySelector('[data-step-form="'+b.dataset.cancelStep+'"]');if(form){form.reset();form.classList.add("hidden")}return;}if(b.dataset.delete&&confirm("Delete this assignment and its tasks?")){try{await api("/assignments/"+b.dataset.delete,{method:"DELETE"});await load();toast("Assignment deleted.")}catch(e){toast(e.message)}}if(b.hasAttribute("data-custom-mode")){stopTimer();document.querySelectorAll(".timer-mode button").forEach(x=>x.classList.toggle("active",x===b));$("#customTimerPanel").classList.remove("hidden");$("#customMinutes").focus();$("#timerMessage").textContent="Choose a custom session length."}if(b.hasAttribute("data-set-custom")){const minutes=Math.floor(Number($("#customMinutes").value));if(!Number.isFinite(minutes)||minutes<1||minutes>240){toast("Choose a timer between 1 and 240 minutes.");return}stopTimer();state.timer.total=minutes*60;state.timer.seconds=state.timer.total;document.querySelectorAll(".timer-mode button").forEach(x=>x.classList.toggle("active",x.hasAttribute("data-custom-mode")));$("#customTimerPanel").classList.remove("hidden");updateTimer();$("#timerMessage").textContent="Custom timer set for "+minutes+" minutes."}if(b.dataset.minutes){stopTimer();state.timer.total=Number(b.dataset.minutes)*60;state.timer.seconds=state.timer.total;state.timer.custom=false;document.querySelectorAll(".timer-mode button").forEach(x=>x.classList.toggle("active",x===b));$("#customTimerPanel").classList.add("hidden");updateTimer();persistTimerState()}if(b.hasAttribute("data-custom-mode")){state.timer.custom=true;persistTimerState()}if(b.hasAttribute("data-set-custom")){state.timer.custom=true;persistTimerState()}});
 function applyTheme(theme){document.documentElement.dataset.theme=theme;const b=$("#themeToggle");if(b){b.textContent=theme==="dark"?"☀":"☾";b.setAttribute("aria-label",theme==="dark"?"Switch to light mode":"Switch to dark mode");b.title=theme==="dark"?"Switch to light mode":"Switch to dark mode"}}
 const savedTheme=localStorage.getItem("startsmart-theme")||"light";applyTheme(savedTheme);
 $("#themeToggle").addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";localStorage.setItem("startsmart-theme",next);applyTheme(next)});
@@ -53,11 +53,61 @@ document.addEventListener("change",e=>{if(e.target.hasAttribute("data-calendar-s
 $("#assignmentForm").addEventListener("submit",saveAssignment);
 document.addEventListener("submit",e=>{if(e.target.matches("[data-step-form]"))saveStep(e)});
 
+const TIMER_STORAGE_KEY="startsmart-focus-timer";
+function persistTimerState(){
+ const t=state.timer;
+ try{localStorage.setItem(TIMER_STORAGE_KEY,JSON.stringify({seconds:t.seconds,total:t.total,running:t.running,endAt:t.endAt||null,custom:t.custom||false,sound:$("#timerSound")?.checked!==false,assignment:$("#focusAssignment")?.value||"",note:$("#sessionNote")?.value||""}))}catch(e){}
+}
+function restoreTimerState(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(TIMER_STORAGE_KEY)||"null");
+  if(!saved)return;
+  state.timer.total=Number(saved.total)>0?Number(saved.total):1500;
+  state.timer.seconds=Number.isFinite(Number(saved.seconds))?Math.max(0,Number(saved.seconds)):state.timer.total;
+  state.timer.running=!!saved.running&&!!saved.endAt;
+  state.timer.endAt=state.timer.running?Number(saved.endAt):null;
+  state.timer.custom=!!saved.custom;
+  if(state.timer.running)state.timer.seconds=Math.max(0,Math.ceil((state.timer.endAt-Date.now())/1000));
+  if($("#timerSound"))$("#timerSound").checked=saved.sound!==false;
+  if($("#focusAssignment"))$("#focusAssignment").value=saved.assignment||"";
+  if($("#sessionNote"))$("#sessionNote").value=saved.note||"";
+  document.querySelectorAll(".timer-mode button").forEach(b=>b.classList.toggle("active",saved.custom?b.hasAttribute("data-custom-mode"):Number(b.dataset.minutes)===state.timer.total/60));
+  if($("#customTimerPanel"))$("#customTimerPanel").classList.toggle("hidden",!saved.custom);
+  if(saved.custom&&$("#customMinutes"))$("#customMinutes").value=String(state.timer.total/60);
+ }catch(e){}
+}
 function updateTimer(){const s=state.timer.seconds;$("#timerDisplay").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
-function stopTimer(){clearInterval(state.timer.interval);state.timer.interval=null;state.timer.running=false;$("#timerStart").textContent="Start session"}
+function stopTimer(){clearInterval(state.timer.interval);state.timer.interval=null;state.timer.running=false;state.timer.endAt=null;$("#timerStart").textContent="Start session";persistTimerState()}
 function playTimerSound(){if(!$("#timerSound")?.checked)return;const ctx=state.timer.audioContext;if(!ctx)return;const now=ctx.currentTime;[0,0.28].forEach((offset,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.value=i?660:880;gain.gain.setValueAtTime(0.0001,now+offset);gain.gain.exponentialRampToValueAtTime(0.18,now+offset+0.025);gain.gain.exponentialRampToValueAtTime(0.0001,now+offset+0.22);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+offset);osc.stop(now+offset+0.24)})}
-$("#timerStart").addEventListener("click",()=>{if(state.timer.running){stopTimer();$("#timerMessage").textContent="Session paused.";return}try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(AudioCtx){state.timer.audioContext=state.timer.audioContext||new AudioCtx();state.timer.audioContext.resume()}}catch(e){}state.timer.running=true;$("#timerStart").textContent="Pause";$("#timerMessage").textContent="Stay with the task. One step at a time.";state.timer.interval=setInterval(async()=>{state.timer.seconds--;updateTimer();if(state.timer.seconds<=0){stopTimer();playTimerSound();const mins=Math.round(state.timer.total/60);try{await api("/sessions",{method:"POST",body:JSON.stringify({assignment_id:$("#focusAssignment").value||null,note:$("#sessionNote").value,duration_minutes:mins})});await load();toast("Focus session recorded. Great work.");$("#timerMessage").textContent="Session complete. Take a short break."}catch(e){toast(e.message)}}},1000)});
-$("#timerReset").addEventListener("click",()=>{stopTimer();state.timer.seconds=state.timer.total;updateTimer();$("#timerMessage").textContent="Timer reset."});
+async function completeTimer(){
+ if(state.timer.completing)return;
+ state.timer.completing=true;
+ state.timer.seconds=0;stopTimer();updateTimer();persistTimerState();playTimerSound();
+ const mins=Math.round(state.timer.total/60);
+ try{await api("/sessions",{method:"POST",body:JSON.stringify({assignment_id:$("#focusAssignment").value||null,note:$("#sessionNote").value,duration_minutes:mins})});await load();toast("Focus session recorded. Great work.");$("#timerMessage").textContent="Session complete. Take a short break."}
+ catch(e){toast("Timer finished, but the session could not be recorded: "+e.message);$("#timerMessage").textContent="Session complete. Your session could not be saved."}
+ finally{state.timer.completing=false}
+}
+function timerTick(){
+ if(!state.timer.running)return;
+ state.timer.seconds=Math.max(0,Math.ceil((state.timer.endAt-Date.now())/1000));updateTimer();persistTimerState();
+ if(state.timer.seconds<=0)completeTimer();
+}
+function startTimerClock(){
+ clearInterval(state.timer.interval);state.timer.interval=setInterval(timerTick,250);timerTick();
+}
+$("#timerStart").addEventListener("click",()=>{
+ if(state.timer.running){state.timer.seconds=Math.max(0,Math.ceil((state.timer.endAt-Date.now())/1000));stopTimer();updateTimer();$("#timerMessage").textContent="Session paused.";return}
+ if(state.timer.seconds<=0)state.timer.seconds=state.timer.total;
+ try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(AudioCtx){state.timer.audioContext=state.timer.audioContext||new AudioCtx();state.timer.audioContext.resume()}}catch(e){}
+ state.timer.running=true;state.timer.endAt=Date.now()+state.timer.seconds*1000;$("#timerStart").textContent="Pause";$("#timerMessage").textContent="Stay with the task. One step at a time.";persistTimerState();startTimerClock()
+});
+$("#timerReset").addEventListener("click",()=>{stopTimer();state.timer.seconds=state.timer.total;updateTimer();$("#timerMessage").textContent="Timer reset.";persistTimerState()});
+$("#timerSound").addEventListener("change",persistTimerState);
+$("#focusAssignment").addEventListener("change",persistTimerState);
+$("#sessionNote").addEventListener("input",persistTimerState);
+restoreTimerState();updateTimer();
+if(state.timer.running){$("#timerStart").textContent="Pause";$("#timerMessage").textContent="Your focus session is still running.";startTimerClock()}
 document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>nav(b.dataset.goto)));
 load();
 setInterval(checkDeadlineNotifications,60000);
